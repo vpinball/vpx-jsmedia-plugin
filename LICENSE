@@ -1,0 +1,38 @@
+The GPLv3+ License:
+
+Copyright (C) 2026 Jason Millard and contributors
+                   (unless specifically noted differently in a respective source file)
+
+vpx-jsmedia-plugin is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+vpx-jsmedia-plugin is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details: <https://www.gnu.org/licenses/>.
+
+Each source file under this license has its very first line marked with
+// license:GPLv3+
+
+Not covered by this license:
+
+- The libraries the build downloads (QuickJS-ng, stb, wgpu-native, the Visual
+  Pinball plugin headers) and the JavaScript libraries shipped in the
+  plugin's assets (PixiJS, pixi-filters) come under their own licenses.
+  Copies of theirs are in the plugin's licenses folder.
+- The music and pictures in example/media-controller/media, credited in
+  example/README.md. The mini game in example/media-controller/video.js follows the
+  video mode of the FlexDMD demo table by Vincent Bousquet.
+- example/vpx-glf.vbs is GLF, the Game Logic Framework, by
+  its authors.
+- example/table is derived from the VPW
+  Basic Example Table by VPin Workshop and belongs to its authors: the table, Fleep's
+  mechanical sounds and sound code, and nFozzy's and Rothbauerw's flipper, slingshot
+  and rubber corrections.
+- The legs, rails and buttons of the cabinet in example/table come from the
+  table Dark Chaos 3 by Apophis, Unsavory and Flux; its coin door and shooter
+  rod from Ghostbusters LE and its leg bolts from Iron Maiden, both by VPin
+  Workshop; its lockdown bar button from Guardians of the Galaxy by
+  Pincredibles. They belong to their authors.

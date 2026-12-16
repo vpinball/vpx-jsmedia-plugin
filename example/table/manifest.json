@@ -1,0 +1,10 @@
+{
+  "$type": "manifest",
+  "file_format": "vpinball-pack",
+  "file_version": 1,
+  "name": "JS Media Example Table",
+  "author": "",
+  "version": "1.7",
+  "description": "The VPW Basic Example Table in the spike2-la cabinet: rules in GLF, screens and sound from JS Media",
+  "save_date": "Tue Dec 15 07:14:34 2026"
+}

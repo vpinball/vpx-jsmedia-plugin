@@ -1,0 +1,17 @@
+#!/bin/bash
+
+set -e
+
+VPINBALL_SHA=4ae9a466ef9e4074ce271f132c4575a9540ffbb7
+QUICKJS_SHA=d7215b0ad3fc2c562e8317fd9bca058fd4863804
+STB_SHA=21866938dc8288aec83f31bb02e655a0d3847cd7
+WGPU_VERSION=v29.0.1.1
+PIXI_VERSION=8.24.0
+PIXI_FILTERS_VERSION=6.1.5
+
+if [ -z "${BUILD_TYPE}" ]; then
+   BUILD_TYPE="Release"
+fi
+
+echo "Build type: ${BUILD_TYPE}"
+echo ""

@@ -1,0 +1,12 @@
+build/
+external/
+third-party/include/*
+!third-party/include/.gitkeep
+js/node_modules/
+out/
+example/cache/
+.DS_Store
+example/cached-functions.vbs
+example/*_glf.ini
+__pycache__/
+tools/

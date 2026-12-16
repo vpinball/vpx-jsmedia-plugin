@@ -1,0 +1,26 @@
+{
+  "$type": "collection",
+  "parts": [
+    "EndPoint2RS",
+    "EndPoint1RS",
+    "s_right_sling",
+    "RubberBandWall003",
+    "RubberPeg004",
+    "RubberPeg003",
+    "RubberPost004",
+    "RubberPost005",
+    "RubberPost_rightsling",
+    "RubberPost_leftsling",
+    "RubberPost002",
+    "RubberPost003",
+    "RubberPeg002",
+    "RubberPost007",
+    "RubberPost006",
+    "RubberPost008",
+    "RubberSleeve001",
+    "RubberBandWall001"
+  ],
+  "fire_events": true,
+  "stop_single_events": false,
+  "group_elements": false
+}

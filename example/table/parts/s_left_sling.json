@@ -1,0 +1,118 @@
+{
+  "$type": "surface",
+  "timer_enabled": false,
+  "timer_interval": 10,
+  "ui_locked": true,
+  "ui_visible": true,
+  "legacy_layer": 0,
+  "named_layer": "Rubbers_Layer",
+  "part_group": "Rubbers_Layer",
+  "dragpoints": [
+    {
+      "center": {
+        "x": 176.38427734375,
+        "y": 1454.7142333984375
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 245.71192932128906,
+        "y": 1648.5885009765625
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 259.6855163574219,
+        "y": 1643.6005859375
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 256.36334228515625,
+        "y": 1632.5498046875
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": true,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 194.8470916748047,
+        "y": 1460.5367431640625
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    },
+    {
+      "center": {
+        "x": 191.03884887695313,
+        "y": 1449.2928466796875
+      },
+      "ui_locked": false,
+      "ui_visible": true,
+      "position_z": 0.0,
+      "smooth": false,
+      "slingshot": false,
+      "auto_texture": true,
+      "texture_coordinate": 0.0
+    }
+  ],
+  "collidable": true,
+  "disable_lighting_below": 0.0,
+  "disable_lighting_top": 0.0,
+  "droppable": false,
+  "ui_show_texture": false,
+  "elasticity": 0.8999999761581421,
+  "elasticity_falloff": 0.0,
+  "flipbook": false,
+  "height_bottom": 0.0,
+  "hitEvent": true,
+  "height_top": 48.0,
+  "image": "",
+  "is_bottom_solid": false,
+  "physics_material": "zCol_Slings",
+  "overwrite_physics": false,
+  "reflection_enabled": true,
+  "side_material": "zCol_Slings",
+  "side_image": "",
+  "slingshot_animation": false,
+  "slingshot_force": 45.0,
+  "sling_shot_material": "",
+  "slingshot_threshold": 2.0,
+  "side_visible": true,
+  "threshold": 2.0,
+  "top_material": "zCol_Slings",
+  "visible": true,
+  "friction": 0.8999999761581421,
+  "scatter": 0.5
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JS Media</title>
+<style>
+   body { margin: 0; padding: 16px; background: #15161a; color: #d8d8dc; font: 13px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+   #panel { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+   button, input { background: #2a2c34; color: #fff; border: 1px solid #44475a; border-radius: 6px; padding: 6px 12px; font: inherit; }
+   button { cursor: pointer; }
+   button:hover { background: #363946; }
+   input { flex: 1; min-width: 240px; }
+   #mpf { color: #9aa0b4; }
+   #screens { display: flex; gap: 12px; align-items: flex-start; }
+   figure { margin: 0; }
+   figcaption { color: #9aa0b4; margin-bottom: 4px; }
+   canvas { display: block; height: 58vh !important; width: auto !important; border: 1px solid #33353f; }
+   #log { margin-top: 12px; height: 160px; overflow: auto; background: #0e0f12; padding: 8px; color: #8fa0c0; white-space: pre-wrap; }
+   body.kiosk { padding: 0; background: #000; overflow: hidden; }
+   body.kiosk #panel, body.kiosk #log, body.kiosk figcaption, body.kiosk figure:not(.shown) { display: none; }
+   body.kiosk canvas { width: 100vw !important; height: 100vh !important; object-fit: contain; border: 0; }
+</style>
+<script type="importmap">
+{ "imports": { "pixi.js": "/lib/pixi.js", "pixi-filters": "/lib/pixi-filters.js", "jsmedia/": "/lib/jsmedia/" } }
+</script>
+</head>
+<body>
+<div id="panel">
+   <input id="line" placeholder="a BCP line to send, then Enter: trigger?name=my_event">
+   <span id="mpf">MPF: not connected</span>
+</div>
+<div id="screens"></div>
+<pre id="log"></pre>
+<script type="module">
+const params = new URLSearchParams(location.search);
+const dev = await import('/dev.js').catch(() => ({}));
+const fromQuery = (params.get('screens') ?? '').split(',').filter(Boolean).map((s) => /^(.+):(\d+)x(\d+)$/.exec(s)).filter(Boolean).map((m) => ({ name: m[1], width: +m[2], height: +m[3] }));
+const screens = fromQuery.length ? fromQuery : dev.screens ?? [{ name: 'DefaultDisplay', width: 1280, height: 720 }];
+const kiosk = params.has('kiosk') ? params.get('kiosk') || screens[0].name : null;
+const answers = !kiosk || kiosk === screens[0].name;
+const simulated = !kiosk && !params.has('mpf') && dev.table;
+
+const log = (line) => {
+   const el = document.getElementById('log');
+   el.textContent += line + '\n';
+   el.scrollTop = el.scrollHeight;
+};
+for (const level of ['error', 'warn']) {
+   const original = console[level];
+   console[level] = (...args) => {
+      original(...args);
+      log(level + ': ' + args.map((a) => (a instanceof Error ? a.stack ?? a.message : String(a))).join(' '));
+   };
+}
+window.addEventListener('error', (e) => log('error: ' + (e.error?.stack ?? e.message)));
+window.addEventListener('unhandledrejection', (e) => log('error: ' + (e.reason?.stack ?? e.reason)));
+
+const heard = new Map();
+const host = new EventTarget();
+window.jsrt = Object.assign(host, {
+   screens,
+   setScreen(canvas, name = '') {
+      const screen = name || screens[0].name;
+      const figure = document.createElement('figure');
+      const info = screens.find((s) => s.name === screen);
+      const caption = document.createElement('figcaption');
+      caption.textContent = screen + (info ? ` (${info.width}x${info.height})` : '');
+      figure.append(caption, canvas);
+      figure.style.order = screens.indexOf(info);
+      if (screen === kiosk) figure.classList.add('shown');
+      document.getElementById('screens').append(figure);
+   },
+   postMessage(message) {
+      const line = String(message);
+      log('from media controller: ' + line);
+      if (!line.startsWith('bcp:')) return;
+      if (answers) fetch('/bcp', { method: 'POST', body: line.slice(4) }).catch(() => {});
+      const name = /^bcp:trigger\?name=([^&]+)/.exec(line)?.[1];
+      if (simulated && name) heard.get(name)?.();
+   },
+   now: () => performance.now(),
+});
+
+const contexts = [];
+const Base = window.AudioContext;
+window.AudioContext = class extends Base {
+   constructor(...args) {
+      super(...args);
+      contexts.push(this);
+   }
+};
+document.addEventListener('pointerdown', () => contexts.forEach((c) => c.resume()));
+
+const send = (line) => {
+   log('from table: ' + line);
+   host.dispatchEvent(new MessageEvent('message', { data: 'bcp:' + line }));
+};
+const table = {
+   send,
+   event: (name) => send('trigger?name=' + name),
+   slide: (name, { expire = 0, mode = '', priority = 0 } = {}) => send(`trigger?json={"name": "slides_play", "settings": {"${name}": {"action": "play", "expire": ${expire}}}, "context": "${mode}", "priority": ${priority}}`),
+   clear: (mode) => send('trigger?name=slides_clear&context=' + mode),
+   sound: (name, action = 'play') => send(`trigger?json={"name": "sounds_play", "settings": {"${name}": {"action": "${action}"}}}`),
+   variable: (name, value, player = 1) => send(`player_variable?name=${name}&player_num=int:${player}&value=int:${value}`),
+   on: (name, call) => heard.set(name, call),
+};
+
+document.getElementById('line').addEventListener('keydown', (e) => {
+   if (e.key === 'Enter' && e.target.value) send(e.target.value);
+});
+if (kiosk) document.body.classList.add('kiosk');
+
+const bridge = new EventSource('/bcp');
+bridge.addEventListener('bcp', (e) => {
+   log('from MPF: ' + e.data);
+   host.dispatchEvent(new MessageEvent('message', { data: 'bcp:' + e.data }));
+});
+bridge.addEventListener('status', (e) => { document.getElementById('mpf').textContent = 'MPF: ' + (e.data === 'connected' ? 'connected' : 'not connected'); });
+bridge.addEventListener('reload', () => location.reload());
+
+await import('/main.js');
+if (simulated) {
+   send('hello?version=1.1&controller_name=Dev%20page');
+   const buttons = dev.table(table);
+   for (const [words, press] of Object.entries(buttons).reverse()) {
+      const button = document.createElement('button');
+      button.textContent = words;
+      button.addEventListener('click', press);
+      document.getElementById('panel').prepend(button);
+   }
+}
+</script>
+</body>
+</html>

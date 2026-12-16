@@ -1,0 +1,15 @@
+{
+  "$type": "timer",
+  "center": {
+    "x": 110.84223175048828,
+    "y": 2191.666259765625
+  },
+  "timer_enabled": true,
+  "timer_interval": -1,
+  "ui_locked": false,
+  "ui_visible": true,
+  "legacy_layer": 2,
+  "named_layer": "Layer_1",
+  "part_group": "",
+  "desktop_backdrop": false
+}

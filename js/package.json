@@ -1,0 +1,9 @@
+{
+  "name": "vpx-jsmedia-dev",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "pixi-filters": "6.1.5",
+    "pixi.js": "8.24.0"
+  }
+}

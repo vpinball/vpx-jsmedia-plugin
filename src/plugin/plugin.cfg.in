@@ -1,0 +1,13 @@
+[configuration]
+id = "JSMedia"
+name = "JS Media"
+description = "Runs a JavaScript media controller inside VPX and shows its displays"
+author = "Jason Millard"
+version = "@PROJECT_VERSION@"
+link = "https://github.com/jsm174/vpx-jsmedia-plugin"
+
+[libraries]
+macos.arm64 = "plugin-jsmedia.dylib"
+linux.x64 = "plugin-jsmedia.so"
+linux.aarch64 = "plugin-jsmedia.so"
+windows.x64 = "plugin-jsmedia.dll"

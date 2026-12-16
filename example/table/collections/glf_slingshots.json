@@ -1,0 +1,10 @@
+{
+  "$type": "collection",
+  "parts": [
+    "s_left_sling",
+    "s_right_sling"
+  ],
+  "fire_events": false,
+  "stop_single_events": false,
+  "group_elements": false
+}

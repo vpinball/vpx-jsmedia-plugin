@@ -1,0 +1,5 @@
+file(READ "${INPUT}" content HEX)
+string(LENGTH "${content}" length)
+math(EXPR length "${length} / 2")
+string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," bytes "${content}")
+file(WRITE "${OUTPUT}" "#pragma once\nstatic const unsigned char ${NAME}[${length}] = {${bytes}};\n")

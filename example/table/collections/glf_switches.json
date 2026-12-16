@@ -1,0 +1,10 @@
+{
+  "$type": "collection",
+  "parts": [
+    "s_plunger",
+    "s_saucer"
+  ],
+  "fire_events": false,
+  "stop_single_events": false,
+  "group_elements": false
+}

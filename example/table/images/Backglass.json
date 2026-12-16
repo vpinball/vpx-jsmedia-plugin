@@ -1,0 +1,8 @@
+{
+  "$type": "image",
+  "import_path": "Backglass.webp",
+  "width": 2048,
+  "height": 1204,
+  "alpha_test": -1.0,
+  "opaque": true
+}
